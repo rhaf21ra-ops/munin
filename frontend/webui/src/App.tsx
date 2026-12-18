@@ -1102,9 +1102,9 @@ export default function App() {
           <div className="hidden md:block flex-1 min-w-2" />
 
           <nav className={`hidden gap-0.5 ${sidebarOpen ? 'lg:flex' : 'md:flex'}`}>
-            <a href={SITE_HOME} className={`${NAV_ITEM} ${NAV_IDLE}`}>Home</a>
-            <a href={SEARCH_URL} className={`${NAV_ITEM} ${NAV_IDLE}`}>Search papers</a>
-            <a href={DOCS_URL} className={`${NAV_ITEM} ${NAV_IDLE}`}>Docs</a>
+            <a href={SITE_HOME} className={`${NAV_ITEM} ${NAV_IDLE}`}>{copy.home}</a>
+            <a href={SEARCH_URL} className={`${NAV_ITEM} ${NAV_IDLE}`}>{copy.searchPapers}</a>
+            <a href={DOCS_URL} className={`${NAV_ITEM} ${NAV_IDLE}`}>{copy.docs}</a>
             <a
               href="/knowledge"
               onClick={(e) => {
@@ -1113,7 +1113,7 @@ export default function App() {
                 handleOpenKnowledgePage();
               }}
               className={`${NAV_ITEM} ${NAV_IDLE}`}
-            >Knowledge</a>
+            >{copy.knowledge}</a>
             <a
               href={conversationId ? conversationPath(conversationId) : '/'}
               onClick={(e) => {
@@ -1125,12 +1125,13 @@ export default function App() {
               }}
               aria-current={overlayView ? undefined : 'page'}
               className={`${NAV_ITEM} ${overlayView ? NAV_IDLE : NAV_CURRENT}`}
-            >Chat</a>
-            <a href={UPLOAD_URL} className={`${NAV_ITEM} ${NAV_IDLE}`}>Upload</a>
+            >{copy.chat}</a>
+            <a href={UPLOAD_URL} className={`${NAV_ITEM} ${NAV_IDLE}`}>{copy.upload}</a>
           </nav>
           {/* Shown at every width, with a hairline after the nav where there is one. */}
           <span aria-hidden="true" className={`hidden w-px h-4 mx-1 bg-border ${sidebarOpen ? 'lg:block' : 'md:block'}`} />
           {/* On a phone the theme is in the ⋯ menu. */}
+          <span className="md:hidden"><LanguageToggle /></span>
           <span className="hidden md:contents"><LanguageToggle /><ThemeToggle /></span>
         </header>
 
