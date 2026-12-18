@@ -359,7 +359,7 @@ print(response.choices[0].message.content)`;
                 onClick={() => fileRef.current?.click()}
                 className="text-sm text-accent hover:text-accent-hover transition-colors cursor-pointer"
               >
-                Upload photo
+                {copy.uploadPhoto}
               </button>
               <p className="text-[11px] text-text-secondary mt-1">{copy.imageLimit}</p>
               {avatar && (
@@ -368,7 +368,7 @@ print(response.choices[0].message.content)`;
                   aria-label={copy.removeProfilePicture}
                   className="block text-xs text-text-secondary hover:text-error transition-colors cursor-pointer mt-1"
                 >
-                  Remove
+                  {copy.remove}
                 </button>
               )}
             </div>
@@ -411,7 +411,7 @@ print(response.choices[0].message.content)`;
             className="w-full px-3 py-2 bg-bg-tertiary border border-border rounded-lg text-sm text-text-primary placeholder-text-secondary outline-none focus:border-text-secondary transition-colors"
           />
           <p className="text-[11px] text-text-secondary mt-1.5">
-            This is used in greetings like "Good morning, {nickname || fullName || 'you'}"
+            {copy.nicknameHint}  "Good morning, {nickname || fullName || 'you'}"
           </p>
         </div>
 
