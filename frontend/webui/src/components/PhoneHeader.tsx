@@ -1,5 +1,6 @@
 import { useMenu } from '../hooks/useMenu';
 import { useTheme } from '../lib/theme';
+import { messages as languageMessages, useLanguage } from '../lib/language';
 import { BookIcon, FlagIcon, GhostIcon, LayersIcon, MoonIcon, PencilIcon, SunIcon } from './ui/icons';
 
 const ITEM = 'w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm text-text-primary hover:bg-bg-tertiary focus-visible:bg-bg-tertiary cursor-pointer';
@@ -35,6 +36,8 @@ export function PhoneHeader({ title, onNewChat, isEphemeral, onToggleEphemeral, 
    *  the menu then holds the theme only. */
   chatItems?: boolean;
 }) {
+  const { language } = useLanguage();
+  const copy = languageMessages[language];
   const menu = useMenu();
   const { theme, setPref } = useTheme();
   const nextTheme = theme === 'dark' ? 'light' : 'dark';
@@ -43,46 +46,46 @@ export function PhoneHeader({ title, onNewChat, isEphemeral, onToggleEphemeral, 
   return (
     <div className="flex md:hidden flex-1 min-w-0 items-center gap-1">
       <h1 className="flex-1 min-w-0 truncate text-[15px] font-semibold text-text-primary px-1" data-testid="phone-title">{title}</h1>
-      <button type="button" onClick={onNewChat} aria-label="New chat" title="New chat" className={BUTTON}>
+      <button type="button" onClick={onNewChat} aria-label={copy.newChat} title={copy.newChat} className={BUTTON}>
         <PencilIcon size={18} />
       </button>
       <div className="relative">
         <button
           {...menu.triggerProps}
           type="button"
-          aria-label="Chat options"
-          title="Chat options"
+          aria-label={copy.chatOptions}
+          title={copy.chatOptions}
           className={`${BUTTON} ${isEphemeral ? 'text-warning' : ''}`}
           data-testid="phone-more"
         >
           <MoreIcon />
         </button>
         {menu.open && (
-          <div {...menu.menuProps} aria-label="Chat options" className="absolute top-full right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-bg-secondary border border-border rounded-xl shadow-lg z-50 overflow-hidden py-1">
+          <div {...menu.menuProps} aria-label={copy.chatOptions} className="absolute top-full right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-bg-secondary border border-border rounded-xl shadow-lg z-50 overflow-hidden py-1">
             {chatItems && <>
             <button type="button" role="menuitemcheckbox" aria-checked={isEphemeral} onClick={pick(onToggleEphemeral)} className={ITEM}>
               <span className={isEphemeral ? 'text-warning' : 'text-text-secondary'}><GhostIcon size={16} /></span>
-              <span className="flex-1">Temporary chat</span>
+              <span className="flex-1">{copy.temporaryChat}</span>
               {isEphemeral && <span className="text-xs text-warning">On</span>}
             </button>
             {artifacts && (
               <button type="button" role="menuitemcheckbox" aria-checked={artifacts.open} onClick={pick(artifacts.onToggle)} className={ITEM}>
                 <span className="text-text-secondary"><LayersIcon size={16} /></span>
-                <span className="flex-1">Artifacts</span>
+                <span className="flex-1">{copy.artifacts}</span>
                 {artifacts.count > 0 && <span className="text-xs text-text-secondary tabular-nums">{artifacts.count}</span>}
               </button>
             )}
             {sources && (
               <button type="button" role="menuitemcheckbox" aria-checked={sources.open} onClick={pick(sources.onToggle)} className={ITEM}>
                 <span className="text-text-secondary"><BookIcon size={16} /></span>
-                <span className="flex-1">Sources</span>
+                <span className="flex-1">{copy.sources}</span>
                 {sources.count > 0 && <span className="text-xs text-accent tabular-nums">{sources.count} chosen</span>}
               </button>
             )}
             {report && (
               <button type="button" role="menuitem" onClick={pick(report.onReport)} disabled={report.reported} className={`${ITEM} disabled:text-text-secondary disabled:cursor-default`}>
                 <span className={report.reported ? 'text-warning' : 'text-text-secondary'}><FlagIcon size={16} filled={report.reported} /></span>
-                <span className="flex-1">{report.reported ? 'Chat reported' : 'Report this chat'}</span>
+                <span className="flex-1">{report.reported ? copy.chatReported : copy.reportChat}</span>
               </button>
             )}
             <div className="my-1 border-t border-border" />
