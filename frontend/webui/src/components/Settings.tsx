@@ -10,6 +10,7 @@ import { EmailAddresses } from './EmailAddresses';
 import { ThemePicker } from './ThemePicker';
 import { PageHeader } from './ui/PageHeader';
 import { CreditMunin } from './CreditMunin';
+import { messages as languageMessages, useLanguage } from '../lib/language';
 
 interface SettingsProps {
   profile: UserProfile;
@@ -60,6 +61,8 @@ function deviceTimezone(): string {
 }
 
 export function Settings({ profile, onUpdate }: SettingsProps) {
+  const { language } = useLanguage();
+  const copy = languageMessages[language];
   // "munin" is the stable model alias (raw mode maps it to whatever model is
   // serving), so the snippet names no backbone and never goes stale.
   const quickStart = `from openai import OpenAI
@@ -321,11 +324,11 @@ print(response.choices[0].message.content)`;
 
   return (
     <div className="flex-1 overflow-y-auto">
-      <PageHeader title="Settings" onBack={onClose} />
+      <PageHeader title={copy.settings} onBack={onClose} />
       <div className="max-w-xl mx-auto px-6 py-10">
 
         {/* ── Appearance ── */}
-        <h3 className="text-lg font-semibold text-text-primary mb-6">Appearance</h3>
+        <h3 className="text-lg font-semibold text-text-primary mb-6">{copy.appearance}</h3>
         <div className="mb-6">
           <ThemePicker />
         </div>
@@ -334,15 +337,15 @@ print(response.choices[0].message.content)`;
         </div>
 
         {/* ── Account Section ── */}
-        <h3 className="text-lg font-semibold text-text-primary mb-6">Account</h3>
+        <h3 className="text-lg font-semibold text-text-primary mb-6">{copy.account}</h3>
 
         {/* Profile picture */}
         <div className="mb-8">
-          <p className="text-sm text-text-secondary mb-3">Profile picture</p>
+          <p className="text-sm text-text-secondary mb-3">{copy.profilePicture}</p>
           <div className="flex items-center gap-4">
             <button
               onClick={() => fileRef.current?.click()}
-              aria-label="Change profile picture"
+              aria-label={copy.changeProfilePicture}
               className="relative w-16 h-16 rounded-full overflow-hidden bg-accent/20 flex items-center justify-center cursor-pointer hover:opacity-80 transition-opacity"
             >
               {avatar ? (
@@ -358,11 +361,11 @@ print(response.choices[0].message.content)`;
               >
                 Upload photo
               </button>
-              <p className="text-[11px] text-text-secondary mt-1">Image up to 150 KB</p>
+              <p className="text-[11px] text-text-secondary mt-1">{copy.imageLimit}</p>
               {avatar && (
                 <button
                   onClick={() => { setAvatar(''); setAvatarError(''); }}
-                  aria-label="Remove profile picture"
+                  aria-label={copy.removeProfilePicture}
                   className="block text-xs text-text-secondary hover:text-error transition-colors cursor-pointer mt-1"
                 >
                   Remove
@@ -379,32 +382,32 @@ print(response.choices[0].message.content)`;
           </div>
           {avatarError && <p role="alert" className="text-xs text-error mt-2">{avatarError}</p>}
           {avatar !== savedAvatar && (
-            <p className="text-xs text-warning mt-2">Not saved yet. Use Save below.</p>
+            <p className="text-xs text-warning mt-2">{copy.notSaved}</p>
           )}
         </div>
 
         {/* Full name */}
         <div className="mb-6">
-          <label htmlFor={`${fieldId}-full-name`} className="block text-sm text-text-secondary mb-2">Full name</label>
+          <label htmlFor={`${fieldId}-full-name`} className="block text-sm text-text-secondary mb-2">{copy.fullName}</label>
           <input
             id={`${fieldId}-full-name`}
             type="text"
             value={fullName}
             onChange={e => setFullName(e.target.value)}
-            placeholder="Your full name"
+            placeholder={copy.yourFullName}
             className="w-full px-3 py-2 bg-bg-tertiary border border-border rounded-lg text-sm text-text-primary placeholder-text-secondary outline-none focus:border-text-secondary transition-colors"
           />
         </div>
 
         {/* Nickname */}
         <div className="mb-8">
-          <label htmlFor={`${fieldId}-nickname`} className="block text-sm text-text-secondary mb-2">What should Munin call you?</label>
+          <label htmlFor={`${fieldId}-nickname`} className="block text-sm text-text-secondary mb-2">{copy.nicknamePrompt}</label>
           <input
             id={`${fieldId}-nickname`}
             type="text"
             value={nickname}
             onChange={e => setNickname(e.target.value)}
-            placeholder="A name, nickname, whatever you like"
+            placeholder={copy.nicknamePlaceholder}
             className="w-full px-3 py-2 bg-bg-tertiary border border-border rounded-lg text-sm text-text-primary placeholder-text-secondary outline-none focus:border-text-secondary transition-colors"
           />
           <p className="text-[11px] text-text-secondary mt-1.5">
@@ -419,9 +422,9 @@ print(response.choices[0].message.content)`;
         <div className="border-t border-border my-10" />
 
         {/* ── Munin Profile Section ── */}
-        <h3 className="text-lg font-semibold text-text-primary mb-2">How Munin works with you</h3>
+        <h3 className="text-lg font-semibold text-text-primary mb-2">{copy.muninProfile}</h3>
         <p className="text-sm text-text-secondary mb-6">
-          Tell Munin about yourself and how you'd like it to respond. Munin reads this at the start of every chat.
+          {copy.muninProfileHint}
         </p>
 
         {muninLoad === 'failed' && (
@@ -434,7 +437,7 @@ print(response.choices[0].message.content)`;
 
         {/* About me */}
         <div className="mb-6">
-          <label htmlFor={`${fieldId}-about`} className="block text-sm text-text-secondary mb-2">About you</label>
+          <label htmlFor={`${fieldId}-about`} className="block text-sm text-text-secondary mb-2">{copy.aboutYou}</label>
           <textarea
             id={`${fieldId}-about`}
             value={aboutMe}
@@ -450,7 +453,7 @@ print(response.choices[0].message.content)`;
 
         {/* Response format */}
         <div className="mb-6">
-          <label htmlFor={`${fieldId}-response`} className="block text-sm text-text-secondary mb-2">How should Munin respond?</label>
+          <label htmlFor={`${fieldId}-response`} className="block text-sm text-text-secondary mb-2">{copy.responseStyle}</label>
           <textarea
             id={`${fieldId}-response`}
             value={responseFormat}
@@ -466,7 +469,7 @@ print(response.choices[0].message.content)`;
 
         {/* Timezone */}
         <div className="mb-8">
-          <label htmlFor={`${fieldId}-timezone`} className="block text-sm text-text-secondary mb-2">Timezone</label>
+          <label htmlFor={`${fieldId}-timezone`} className="block text-sm text-text-secondary mb-2">{copy.timezone}</label>
           <select
             id={`${fieldId}-timezone`}
             value={timezone}
@@ -474,7 +477,7 @@ print(response.choices[0].message.content)`;
             disabled={muninLoad !== 'ready'}
             className="w-full px-3 py-2 bg-bg-tertiary border border-border rounded-lg text-sm text-text-primary outline-none focus:border-text-secondary transition-colors cursor-pointer disabled:opacity-50"
           >
-            <option value="">Not set</option>
+            <option value="">{copy.notSet}</option>
             {deviceZone && <option value={deviceZone}>{deviceZone} (this device)</option>}
             {/* A stored zone the list doesn't have, so the control still shows it. */}
             {timezone && timezone !== deviceZone && !TIMEZONES.includes(timezone) && (
@@ -511,7 +514,7 @@ print(response.choices[0].message.content)`;
         <div className="border-t border-border my-10" />
 
         {/* ── API Keys Section ── */}
-        <h3 className="text-lg font-semibold text-text-primary mb-2">API Keys</h3>
+        <h3 className="text-lg font-semibold text-text-primary mb-2">{copy.apiKeys}</h3>
         <p className="text-sm text-text-secondary mb-4">
           Use API keys to access Munin from scripts, notebooks, or any OpenAI-compatible client. Keys are tied to your account, whichever address you sign in with.
         </p>
@@ -643,7 +646,7 @@ print(response.choices[0].message.content)`;
         )}
 
         {keysLoad === 'ready' && activeKeys.length === 0 && !createdKey && (
-          <p className="text-sm text-text-secondary mb-6">No API keys yet. Create one to get started.</p>
+          <p className="text-sm text-text-secondary mb-6">{copy.noApiKeys}</p>
         )}
 
         {/* Revoked keys (collapsed) */}
@@ -664,7 +667,7 @@ print(response.choices[0].message.content)`;
                       <code>{key.key_prefix}...</code>
                     </div>
                   </div>
-                  <span className="text-xs text-error">Revoked</span>
+                  <span className="text-xs text-error">{copy.revoked}</span>
                 </div>
               ))}
             </div>
@@ -674,7 +677,7 @@ print(response.choices[0].message.content)`;
         {/* Quick start snippet */}
         <div className="mb-6">
           <div className="flex items-center justify-between gap-3 mb-3">
-            <h4 className="text-sm font-medium text-text-primary">Quick start</h4>
+            <h4 className="text-sm font-medium text-text-primary">{copy.quickStart}</h4>
             <button
               onClick={handleCopySnippet}
               aria-label={snippetCopyState === 'copied' ? 'Copied quick start code' : 'Copy quick start code'}
@@ -708,7 +711,7 @@ function PreviewsSetting() {
   return (
     <div className="flex items-start gap-3">
       <div className="flex-1 min-w-0">
-        <label htmlFor={id} className="block text-sm text-text-primary">Open previews automatically</label>
+        <label htmlFor={id} className="block text-sm text-text-primary">{copy.openPreviews}</label>
         <p className="text-xs text-text-secondary mt-1">
           When Munin writes a document or a web page, show it in the side panel. On a phone, a bar above the message box says it is ready instead.
         </p>
