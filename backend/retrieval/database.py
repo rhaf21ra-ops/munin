@@ -81,6 +81,12 @@ def resolve_llm_chat_completions_path(env=None) -> str:
 LLM_CHAT_COMPLETIONS_PATH = resolve_llm_chat_completions_path()
 
 
+def llm_chat_completions_url(base_url: str, path: str = None) -> str:
+    """Join a provider base URL and its configured chat-completions path."""
+    suffix = LLM_CHAT_COMPLETIONS_PATH if path is None else path
+    return f"{base_url.rstrip('/')}{suffix}"
+
+
 def _env_flag(name: str, default: bool, env=None) -> bool:
     raw = (os.environ if env is None else env).get(name)
     if raw is None:
