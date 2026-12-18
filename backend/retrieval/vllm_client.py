@@ -365,7 +365,7 @@ async def _post_json_once(body: dict, prof, *, timeout: float, foreground: bool,
         for attempt in range(max_attempts):
             try:
                 r = await client.post(
-                    f"{prof.url}{database.LLM_CHAT_COMPLETIONS_PATH}",
+                    database.llm_chat_completions_url(prof.url),
                     headers=prof.headers,
                     json=body,
                 )
@@ -508,7 +508,7 @@ async def _stream_once(body: dict, prof, *, purpose: Optional[str],
             try:
                 stream_cm = client.stream(
                     "POST",
-                    f"{prof.url}{database.LLM_CHAT_COMPLETIONS_PATH}",
+                    database.llm_chat_completions_url(prof.url),
                     json=body,
                     headers={**prof.headers, "Accept": "text/event-stream"},
                 )
