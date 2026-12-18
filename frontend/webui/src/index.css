@@ -279,3 +279,20 @@ body.munin-browsing-knowledge #munin-support-btn {
 .prose-munin strong {
   font-weight: 600;
 }
+
+
+/* Arabic and other RTL locales. Logical properties keep layout mirrored while code and scientific identifiers remain LTR. */
+html[dir="rtl"] body {
+  direction: rtl;
+  font-family: 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+}
+html[dir="rtl"] .prose-munin blockquote {
+  border-left: 0;
+  border-right: 3px solid var(--color-border);
+}
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] [contenteditable="true"] { text-align: start; }
+html[dir="rtl"] pre,
+html[dir="rtl"] code,
+html[dir="rtl"] .font-mono { direction: ltr; text-align: left; }
