@@ -63,5 +63,11 @@ describe('language preference', () => {
     expect(messages.en.home).toBe('Home');
     expect(messages.ar.searchPapers).toBe('البحث في الأوراق العلمية');
     expect(messages.en.searchPapers).toBe('Search papers');
+    expect(messages.ar.knowledgeBase).toBe('قاعدة المعرفة');
+    expect(messages.en.knowledgeBase).toBe('Knowledge Base');
+    expect(messages.ar.researchGroups).toBe('المجموعات البحثية');
+    expect(messages.en.researchGroups).toBe('Research Groups');
+    expect(messages.ar.downloadPdf).toBe('تحميل PDF');
+    expect(messages.en.downloadPdf).toBe('Download PDF');
   });
 });
