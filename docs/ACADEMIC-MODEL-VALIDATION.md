@@ -14,7 +14,7 @@ LLM_MODEL_NAME=<served-model-name>
 LLM_API_KEY=
 ```
 
-For a hosted provider, set `LLM_API_KEY` privately. Use the endpoint's base URL without `/v1`; Munin appends that path. Confirm that the endpoint supports chat completions and tool calling. The model name must exactly match the name served by the provider.
+For a hosted provider, set `LLM_API_KEY` privately. Use the provider's documented base URL and set `LLM_CHAT_COMPLETIONS_PATH` to the matching chat-completions path. The default path is `/v1/chat/completions`; some providers use a different path. Confirm that the endpoint supports chat completions and tool calling. The model name must exactly match the name served by the provider.
 
 For local Ollama, ensure the endpoint is reachable from inside the retrieval container, not just from the host. For vLLM or another server, expose it only on a trusted private network.
 
