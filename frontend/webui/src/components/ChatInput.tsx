@@ -17,6 +17,7 @@ import { useVoiceStatus } from '../hooks/useVoiceStatus';
 import { useVoiceStore } from '../stores/voiceStore';
 import { MicButton } from './voice/MicButton';
 import { WaveIcon } from './voice/voiceIcons';
+import { messages as languageMessages, useLanguage } from '../lib/language';
 
 // Router-recognized per-turn overrides (backend parse_slash: research|code|chat).
 // These force Munin's routing for one turn; otherwise it auto-routes.
@@ -242,6 +243,8 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
   conversationId,
   onFileUploaded,
 }: ChatInputProps, ref) {
+  const { language } = useLanguage();
+  const copy = languageMessages[language];
   const isEphemeral = useWorkspaceStore(s => s.isEphemeral);
   const tagCatalog = useWorkspaceStore(s => s.tagCatalog);
   const activeTags = useWorkspaceStore(s => s.activeTags);
@@ -775,7 +778,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
             <div className="px-4 py-2 border-b border-border flex items-center gap-2">
               <SearchIcon className="text-text-secondary flex-shrink-0" />
               <span className="text-xs text-text-secondary">
-                {tagQuery ? <>Searching: <span className="text-text-primary font-medium">{tagQuery}</span></> : 'Type to search knowledge...'}
+                {tagQuery ? <>Searching: <span className="text-text-primary font-medium">{tagQuery}</span></> : copy.searchKnowledge}
               </span>
               <span className="ml-auto text-[10px] text-text-secondary">{plural(tagResult.total, 'result')}</span>
             </div>
@@ -886,7 +889,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                 <button
                   onClick={() => removeDoc(doc.document_id)}
                   className="w-4 h-4 shrink-0 text-text-secondary hover:text-error flex items-center justify-center cursor-pointer"
-                  title="Remove attachment"
+                  title={copy.removeAttachment}
                   aria-label={`Remove attachment ${doc.filename}`}
                 >
                   <span aria-hidden="true">&#10005;</span>
@@ -914,7 +917,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
             <button
               onClick={() => setDeepResearchMode(false)}
               className="shrink-0 text-text-secondary hover:text-text-primary cursor-pointer"
-              title="Turn off Deep Research"
+              title={copy.turnOffDeepResearch}
             >
               Turn off
             </button>
@@ -966,9 +969,9 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
             <button
               {...attachMenu.triggerProps}
               data-testid="composer-attach"
-              aria-label="Attach"
+              aria-label={copy.attach}
               className="p-2 text-text-secondary hover:text-text-primary rounded-lg hover:bg-bg-tertiary transition-colors cursor-pointer"
-              title="Attach"
+              title={copy.attach}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -977,7 +980,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
             </button>
 
             {attachMenu.open && (
-              <div {...attachMenu.menuProps} aria-label="Attach" className="absolute bottom-full left-0 mb-2 w-64 max-w-[calc(100vw-3rem)] bg-bg-secondary border border-border rounded-xl shadow-lg z-50 overflow-hidden">
+              <div {...attachMenu.menuProps} aria-label={copy.attach} className="absolute bottom-full left-0 mb-2 w-64 max-w-[calc(100vw-3rem)] bg-bg-secondary border border-border rounded-xl shadow-lg z-50 overflow-hidden">
                 <button
                   role="menuitem"
                   onClick={() => { attachMenu.close(); fileInputRef.current?.click(); }}
@@ -988,8 +991,8 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                 >
                   <PageIcon size={16} />
                   <span className="flex-1 min-w-0">
-                    <span className="block">Upload file</span>
-                    {isEphemeral && <span className="block text-[11px]">Not available in temporary chats</span>}
+                    <span className="block">{copy.uploadFile}</span>
+                    {isEphemeral && <span className="block text-[11px]">{copy.unavailableTemporary}</span>}
                   </span>
                 </button>
                 <button
@@ -1010,7 +1013,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                   className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm text-text-primary hover:bg-bg-tertiary transition-colors cursor-pointer"
                 >
                   <BookIcon size={16} />
-                  <span className="flex-1">Choose sources</span>
+                  <span className="flex-1">{copy.chooseSources}</span>
                   <kbd className="text-[11px] font-mono text-text-secondary border border-border rounded px-1.5 py-0.5">#</kbd>
                 </button>
 
@@ -1035,7 +1038,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                 >
                   <FlaskIcon size={16} />
                   <span className="flex-1 min-w-0">
-                    <span className="block">Deep Research</span>
+                    <span className="block">{copy.deepResearch}</span>
                     <span className="block text-[11px] text-text-secondary">
                       {isEphemeral ? 'Not available in temporary chats'
                         : drActive ? 'A research report is already running'
@@ -1070,7 +1073,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                     onChange={e => { setKnowledgeSearch(e.target.value); setKnowledgeHighlight(0); }}
                     onKeyDown={handleKnowledgeSearchKeyDown}
                     aria-label="Search groups, topics, contributors"
-                    placeholder="Search groups, topics, contributors..."
+                    placeholder={copy.searchGroupsTopics}
                     className="w-full text-xs px-2.5 py-1.5 bg-bg-tertiary border border-border rounded-lg text-text-primary placeholder:text-text-secondary outline-none focus:border-text-secondary transition-colors"
                     autoFocus
                   />
@@ -1109,7 +1112,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
               data-testid="composer-call"
               onClick={openCall}
               disabled={researchActive || callOpen}
-              aria-label="Start voice call"
+              aria-label={copy.startVoiceCall}
               title={callOpen ? 'Voice call open' : 'Voice call'}
               className="p-2 text-text-secondary rounded-lg transition-colors cursor-pointer enabled:hover:text-text-primary enabled:hover:bg-bg-tertiary disabled:opacity-50 disabled:cursor-not-allowed"
             >
@@ -1122,9 +1125,9 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
             <button
               data-testid="composer-stop"
               onClick={onStop}
-              aria-label="Stop generating"
+              aria-label={copy.stopGenerating}
               className="p-2.5 bg-bg-tertiary border border-border rounded-full text-text-primary cursor-pointer hover:border-text-secondary transition-colors"
-              title="Stop generating"
+              title={copy.stopGenerating}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <rect x="6" y="6" width="12" height="12" rx="2" />
