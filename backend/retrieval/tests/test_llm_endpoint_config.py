@@ -124,6 +124,14 @@ def test_gemini_openai_compatibility_path_can_be_selected():
     }) == "/chat/completions"
 
 
+def test_gemini_completion_url_matches_google_endpoint():
+    from database import llm_chat_completions_url
+    assert llm_chat_completions_url(
+        "https://generativelanguage.googleapis.com/v1beta/openai",
+        "/chat/completions",
+    ) == "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+
+
 def test_chat_completions_path_rejects_urls_and_relative_paths():
     from database import resolve_llm_chat_completions_path
     import pytest
