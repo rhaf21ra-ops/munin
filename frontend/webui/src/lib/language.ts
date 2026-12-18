@@ -49,7 +49,8 @@ export const messages = {
     noTopicsMatching: 'No topics matching', sortPapers: 'Sort papers', newestFirst: 'Newest first',
     oldestFirst: 'Oldest first', recentlyAdded: 'Recently added', noPapersHereYet: 'No papers here yet.',
     couldNotLoadPapers: 'Could not load the papers.', loadMore: 'Load more', loading: 'Loading...',
-    loadingPapers: 'Loading papers...', downloadPdf: 'Download PDF'
+    loadingPapers: 'Loading papers...', downloadPdf: 'Download PDF',
+    settings: 'Settings', appearance: 'Appearance', account: 'Account', profilePicture: 'Profile picture', uploadPhoto: 'Upload photo', imageLimit: 'Image up to 150 KB', remove: 'Remove', notSaved: 'Not saved yet. Use Save below.', fullName: 'Full name', yourFullName: 'Your full name', nicknamePrompt: 'What should Munin call you?', nicknamePlaceholder: 'A name, nickname, whatever you like', nicknameHint: 'This is used in greetings like', muninProfile: 'How Munin works with you', muninProfileHint: 'Tell Munin about yourself and how you would like it to respond. Munin reads this at the start of every chat.', aboutYou: 'About you', responseStyle: 'How should Munin respond?', timezone: 'Timezone', notSet: 'Not set', apiKeys: 'API Keys', quickStart: 'Quick start', openPreviews: 'Open previews automatically', never: 'Never', noApiKeys: 'No API keys yet. Create one to get started.', revoked: 'Revoked', changeProfilePicture: 'Change profile picture', removeProfilePicture: 'Remove profile picture', temporaryChat: 'Temporary chat', artifacts: 'Artifacts', sources: 'Sources', chosen: 'chosen', chatReported: 'Chat reported', reportChat: 'Report this chat', newChat: 'New chat', chatOptions: 'Chat options', switchTheme: 'Switch to theme'
   },
   ar: {
     home: 'الرئيسية', searchPapers: 'البحث في الأوراق العلمية', docs: 'التوثيق', knowledge: 'المعرفة', chat: 'المحادثة', upload: 'رفع الملفات',
@@ -63,6 +64,7 @@ export const messages = {
     noTopicsMatching: 'لا توجد موضوعات تطابق', sortPapers: 'ترتيب الأوراق', newestFirst: 'الأحدث أولاً',
     oldestFirst: 'الأقدم أولاً', recentlyAdded: 'المضافة حديثاً', noPapersHereYet: 'لا توجد أوراق علمية هنا بعد.',
     couldNotLoadPapers: 'تعذّر تحميل الأوراق العلمية.', loadMore: 'تحميل المزيد', loading: 'جارٍ التحميل...',
-    loadingPapers: 'جارٍ تحميل الأوراق العلمية...', downloadPdf: 'تحميل PDF'
+    loadingPapers: 'جارٍ تحميل الأوراق العلمية...', downloadPdf: 'تحميل PDF',
+    settings: 'الإعدادات', appearance: 'المظهر', account: 'الحساب', profilePicture: 'الصورة الشخصية', uploadPhoto: 'رفع صورة', imageLimit: 'صورة بحجم يصل إلى 150 كيلوبايت', remove: 'إزالة', notSaved: 'لم تُحفظ التغييرات بعد. استخدم زر الحفظ أدناه.', fullName: 'الاسم الكامل', yourFullName: 'اكتب اسمك الكامل', nicknamePrompt: 'كيف يناديك مونين؟', nicknamePlaceholder: 'اسمك أو لقبك المفضل', nicknameHint: 'يُستخدم هذا الاسم في عبارات الترحيب مثل', muninProfile: 'كيف يعمل مونين معك', muninProfileHint: 'أخبر مونين عن نفسك وكيف تفضّل أن يجيبك. يقرأ مونين هذه المعلومات في بداية كل محادثة.', aboutYou: 'نبذة عنك', responseStyle: 'كيف تفضّل أن تكون الإجابات؟', timezone: 'المنطقة الزمنية', notSet: 'غير محدد', apiKeys: 'مفاتيح API', quickStart: 'البدء السريع', openPreviews: 'فتح المعاينات تلقائياً', never: 'أبداً', noApiKeys: 'لا توجد مفاتيح API بعد. أنشئ مفتاحاً للبدء.', revoked: 'ملغى', changeProfilePicture: 'تغيير الصورة الشخصية', removeProfilePicture: 'إزالة الصورة الشخصية', temporaryChat: 'محادثة مؤقتة', artifacts: 'المخرجات', sources: 'المصادر', chosen: 'محدد', chatReported: 'تم الإبلاغ عن المحادثة', reportChat: 'الإبلاغ عن المحادثة', newChat: 'محادثة جديدة', chatOptions: 'خيارات المحادثة', switchTheme: 'التبديل إلى المظهر'
   },
 } as const;
