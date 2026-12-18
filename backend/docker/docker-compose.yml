@@ -321,6 +321,7 @@ services:
       # VLLM_* aliases the cluster sets. They used to reach no container at
       # all, so a single-host .env pointing at Ollama was silently ignored.
       - VLLM_URL=${LLM_BASE_URL:-${VLLM_URL:-http://host.docker.internal:8000}}
+      - LLM_CHAT_COMPLETIONS_PATH=${LLM_CHAT_COMPLETIONS_PATH:-/v1/chat/completions}
       # Key for a hosted OpenAI-compatible endpoint (sent as a Bearer token).
       - LLM_API_KEY=${LLM_API_KEY:-}
       # Backbone identity and behaviour. Sourced from the model profile
