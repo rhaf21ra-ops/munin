@@ -69,5 +69,11 @@ describe('language preference', () => {
     expect(messages.en.researchGroups).toBe('Research Groups');
     expect(messages.ar.downloadPdf).toBe('تحميل PDF');
     expect(messages.en.downloadPdf).toBe('Download PDF');
+    expect(messages.ar.settings).toBe('الإعدادات');
+    expect(messages.en.settings).toBe('Settings');
+    expect(messages.ar.uploadFile).toBe('رفع ملف');
+    expect(messages.en.uploadFile).toBe('Upload file');
+    expect(messages.ar.deepResearch).toBe('بحث معمّق');
+    expect(messages.en.deepResearch).toBe('Deep Research');
   });
 });
