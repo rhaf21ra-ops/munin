@@ -27,7 +27,10 @@ This branch adapts upstream Munin into a bilingual learning and research platfor
 - Keep API contracts synchronized with backend changes.
 
 ## Current status
-- Added academic-oriented page metadata.
-- Added persistent Arabic/English preference, language switch controls and initial bilingual navigation labels.
-- Added RTL document direction and typography fallback.
-- Full interface translation, learning workflows, onboarding, quotas and production deployment remain future work.
+
+- Foundation: persistent Arabic/English preference, document language and direction, mobile language controls, initial navigation and selected settings/chat/knowledge translations are implemented.
+- CI: lint, TypeScript production build, and unit/component tests run on pushes and pull requests to `academic-platform`.
+- The latest completed CI run before the lint addition passed TypeScript build and unit/component tests. The lint-enabled workflow must pass separately before this branch's next quality gate is considered green.
+- Model validation procedure is documented in [ACADEMIC-MODEL-VALIDATION.md](ACADEMIC-MODEL-VALIDATION.md). A live model test still requires a configured, reachable OpenAI-compatible endpoint and deployment access.
+- Remaining product work: full interface translation and RTL audit, student onboarding and learning workflows, flashcards/quizzes/revision plans, research UX validation, privacy/retention review, quotas, backups, observability, and deployment verification.
+- Do not describe the product as fully translated or production-ready until the corresponding end-to-end checks pass.
