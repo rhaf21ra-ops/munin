@@ -705,6 +705,8 @@ print(response.choices[0].message.content)`;
 // Whether a document or page the model makes opens in the side panel by itself
 // (on a phone: a "preview ready" bar). ARTIFACT-PREVIEW-PLAN.md Q7.
 function PreviewsSetting() {
+  const { language } = useLanguage();
+  const copy = languageMessages[language];
   const on = useUiStore(s => s.autoOpenPreviews);
   const setOn = useUiStore(s => s.setAutoOpenPreviews);
   const id = useId();
