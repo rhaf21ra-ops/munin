@@ -45,3 +45,22 @@ jobs:
 
       - name: Run unit and component tests
         run: npm test
+
+  backend-config-tests:
+    name: Test model endpoint configuration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test runner
+        run: python -m pip install pytest
+
+      - name: Run endpoint configuration tests
+        working-directory: backend/retrieval
+        run: python -m pytest tests/test_llm_endpoint_config.py -q
