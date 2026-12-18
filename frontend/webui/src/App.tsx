@@ -38,6 +38,8 @@ import { ErrorNotice } from './components/ui/ErrorNotice';
 import { LOGO_FILTER, SCRIM } from './components/ui/themeClasses';
 import { BookIcon, FlagIcon, GhostIcon, LayersIcon, MenuIcon } from './components/ui/icons';
 import { ThemeToggle } from './components/ThemeToggle';
+import { LanguageToggle } from './components/LanguageToggle';
+import { useLanguage, messages } from './lib/language';
 import { SessionNotice } from './components/SessionNotice';
 import { DegradedBanner } from './components/DegradedBanner';
 import { useEscape } from './hooks/useEscape';
@@ -83,6 +85,8 @@ const COUNT_BADGE = 'min-w-4 px-1 rounded bg-bg-primary text-[11px] leading-4 te
 const DISMISS_BUTTON = 'flex-shrink-0 min-w-8 min-h-8 -my-1 flex items-center justify-center rounded hover:bg-current/10 transition-colors cursor-pointer text-xs';
 
 export default function App() {
+  const { language } = useLanguage();
+  const copy = messages[language];
   const status = useStatus();
   // P2 #26 commit 3: user identity slice lives in userStore. The
   // persona-from-URL initialiser moved into the store's _initialPersona
@@ -913,10 +917,10 @@ export default function App() {
           </a>
           <div className="flex-1" />
           <nav className="flex-shrink-0 flex gap-0.5">
-            <a href={SITE_HOME} className={`hidden md:inline-flex ${NAV_ITEM} ${NAV_IDLE}`}>Home</a>
-            <a href={SEARCH_URL} className={`hidden md:inline-flex ${NAV_ITEM} ${NAV_IDLE}`}>Search papers</a>
-            <a href={DOCS_URL} className={`hidden md:inline-flex ${NAV_ITEM} ${NAV_IDLE}`}>Docs</a>
-            <span className={`${NAV_ITEM} ${NAV_CURRENT} cursor-default`} aria-current="page">Knowledge</span>
+            <a href={SITE_HOME} className={`hidden md:inline-flex ${NAV_ITEM} ${NAV_IDLE}`}>{copy.home}</a>
+            <a href={SEARCH_URL} className={`hidden md:inline-flex ${NAV_ITEM} ${NAV_IDLE}`}>{copy.searchPapers}</a>
+            <a href={DOCS_URL} className={`hidden md:inline-flex ${NAV_ITEM} ${NAV_IDLE}`}>{copy.docs}</a>
+            <span className={`${NAV_ITEM} ${NAV_CURRENT} cursor-default`} aria-current="page">{copy.knowledge}</span>
             <a
               href="/"
               onClick={(e) => {
@@ -925,10 +929,11 @@ export default function App() {
                 leaveKnowledgePage();
               }}
               className={`${NAV_ITEM} ${NAV_IDLE}`}
-            >Chat</a>
-            <a href={UPLOAD_URL} className={`${NAV_ITEM} ${NAV_IDLE}`}>Upload</a>
+            >{copy.chat}</a>
+            <a href={UPLOAD_URL} className={`${NAV_ITEM} ${NAV_IDLE}`}>{copy.upload}</a>
           </nav>
           <span aria-hidden="true" className="hidden md:block w-px h-4 bg-border" />
+          <LanguageToggle className="-ml-1.5" />
           <ThemeToggle className="-ml-1.5" />
         </header>
         <KnowledgePage
@@ -1126,7 +1131,7 @@ export default function App() {
           {/* Shown at every width, with a hairline after the nav where there is one. */}
           <span aria-hidden="true" className={`hidden w-px h-4 mx-1 bg-border ${sidebarOpen ? 'lg:block' : 'md:block'}`} />
           {/* On a phone the theme is in the ⋯ menu. */}
-          <span className="hidden md:contents"><ThemeToggle /></span>
+          <span className="hidden md:contents"><LanguageToggle /><ThemeToggle /></span>
         </header>
 
         {/* Degraded-service notice (LLM fallback or reduced mode) */}
@@ -1273,7 +1278,7 @@ export default function App() {
                 <div className="flex items-center gap-3 px-4">
                   <FeatherVortex size="idle" />
                   <h1 className="text-[1.75rem] md:text-3xl font-semibold tracking-tight text-text-primary text-center">
-                    {greeting || 'How can I help you today?'}
+                    {greeting || copy.welcome}
                   </h1>
                 </div>
                 <ChatInput
