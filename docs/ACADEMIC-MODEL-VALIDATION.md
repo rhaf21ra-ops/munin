@@ -18,6 +18,27 @@ For a hosted provider, set `LLM_API_KEY` privately. Use the endpoint's base URL 
 
 For local Ollama, ensure the endpoint is reachable from inside the retrieval container, not just from the host. For vLLM or another server, expose it only on a trusted private network.
 
+### Google Gemini Developer API
+
+Munin's chat client supports Google's OpenAI-compatible Chat Completions endpoint. Use this provider configuration in the private deployment `.env`:
+
+```dotenv
+LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
+LLM_CHAT_COMPLETIONS_PATH=/chat/completions
+LLM_MODEL_NAME=gemini-3.8-flash
+LLM_API_KEY=<your Gemini API key>
+LLM_THINKING_TOGGLE=0
+LLM_THINKING_MODE=none
+LLM_REASONING_EFFORT=
+LLM_THINKING_BUDGET=0
+SAMPLING_DEFAULT={"temperature":1.0,"top_p":0.95}
+SAMPLING_CODE={"temperature":0.6,"top_p":0.95}
+```
+
+Create the API key in Google AI Studio and keep it private; do not commit it or paste it into chat. The separate path setting is required because Gemini's documented URL ends in `/openai/chat/completions`, whereas the default local OpenAI-compatible servers use `/v1/chat/completions`. The sampling examples intentionally omit Qwen/vLLM-only fields such as `top_k` and `min_p`. Verify model availability and quotas in your Google AI Studio project before deployment.
+
+
+
 After changing model settings, restart/recreate the retrieval service using the deployment's Compose configuration.
 
 ## 2. Verify service health
