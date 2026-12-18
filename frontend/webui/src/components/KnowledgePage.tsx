@@ -418,7 +418,7 @@ function TopicSearch({ topics, onBrowse }: { topics: TopicTag[]; onBrowse: (kind
             onClick={() => setShowAll(false)}
             className="text-xs text-accent hover:underline px-3 py-2 text-left cursor-pointer"
           >
-            Show less
+            {copy.showLess}
           </button>
         )}
         {query.trim() && filtered.length === 0 && (
@@ -499,7 +499,7 @@ function BrowseView({ kind, slug, catalog: _catalog, onChatWithTag }: {
           onClick={() => onChatWithTag([{ kind: kind as TagChip['kind'], value: slug }])}
           className="text-xs px-3 py-1.5 bg-accent/15 border border-accent/30 rounded-lg text-accent hover:bg-accent/25 transition-colors cursor-pointer"
         >
-          Discuss in chat
+          {copy.discussInChat}
         </button>
       </div>}
 
@@ -592,7 +592,7 @@ function PaperRow({ paper }: { paper: TagPaper }) {
             aria-label={`${copy.downloadPdf}: ${paper.title}`}
             className="flex-shrink-0 whitespace-nowrap text-xs px-2.5 py-1.5 bg-bg-tertiary border border-border rounded-lg text-text-secondary hover:text-text-primary hover:border-accent transition-colors"
           >
-            Download PDF
+            {copy.downloadPdf}
           </a>
         )}
       </div>
