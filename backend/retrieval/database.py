@@ -65,6 +65,22 @@ DEFAULT_LLM_BASE_URL = "http://127.0.0.1:8000"
 DEFAULT_LLM_MODEL_NAME = "qwen3.8-27b"
 
 
+DEFAULT_LLM_CHAT_COMPLETIONS_PATH = "/v1/chat/completions"
+
+
+def resolve_llm_chat_completions_path(env=None) -> str:
+    """Resolve the OpenAI-compatible chat-completions path for this provider."""
+    env = os.environ if env is None else env
+    path = (env.get("LLM_CHAT_COMPLETIONS_PATH") or "").strip()
+    path = path or DEFAULT_LLM_CHAT_COMPLETIONS_PATH
+    if not path.startswith("/") or path.startswith("//") or "://" in path:
+        raise ValueError("LLM_CHAT_COMPLETIONS_PATH must be an absolute URL path")
+    return path.rstrip("/")
+
+
+LLM_CHAT_COMPLETIONS_PATH = resolve_llm_chat_completions_path()
+
+
 def _env_flag(name: str, default: bool, env=None) -> bool:
     raw = (os.environ if env is None else env).get(name)
     if raw is None:
