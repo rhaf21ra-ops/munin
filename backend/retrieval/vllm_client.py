@@ -45,6 +45,7 @@ from metrics import observe_vllm_request
 
 logger = logging.getLogger(__name__)
 
+import database
 import llm_roles
 from llm_roles import current_turn_model, llm_for, with_model
 from mcp.context import current_sse_emitter
@@ -364,7 +365,7 @@ async def _post_json_once(body: dict, prof, *, timeout: float, foreground: bool,
         for attempt in range(max_attempts):
             try:
                 r = await client.post(
-                    f"{prof.url}/v1/chat/completions",
+                    f"{prof.url}{database.LLM_CHAT_COMPLETIONS_PATH}",
                     headers=prof.headers,
                     json=body,
                 )
@@ -507,7 +508,7 @@ async def _stream_once(body: dict, prof, *, purpose: Optional[str],
             try:
                 stream_cm = client.stream(
                     "POST",
-                    f"{prof.url}/v1/chat/completions",
+                    f"{prof.url}{database.LLM_CHAT_COMPLETIONS_PATH}",
                     json=body,
                     headers={**prof.headers, "Accept": "text/event-stream"},
                 )
