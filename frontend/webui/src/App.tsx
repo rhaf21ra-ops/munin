@@ -39,7 +39,7 @@ import { LOGO_FILTER, SCRIM } from './components/ui/themeClasses';
 import { BookIcon, FlagIcon, GhostIcon, LayersIcon, MenuIcon } from './components/ui/icons';
 import { ThemeToggle } from './components/ThemeToggle';
 import { LanguageToggle } from './components/LanguageToggle';
-import { useLanguage, messages } from './lib/language';
+import { useLanguage, messages as languageMessages } from './lib/language';
 import { SessionNotice } from './components/SessionNotice';
 import { DegradedBanner } from './components/DegradedBanner';
 import { useEscape } from './hooks/useEscape';
@@ -86,7 +86,7 @@ const DISMISS_BUTTON = 'flex-shrink-0 min-w-8 min-h-8 -my-1 flex items-center ju
 
 export default function App() {
   const { language } = useLanguage();
-  const copy = messages[language];
+  const copy = languageMessages[language];
   const status = useStatus();
   // P2 #26 commit 3: user identity slice lives in userStore. The
   // persona-from-URL initialiser moved into the store's _initialPersona
