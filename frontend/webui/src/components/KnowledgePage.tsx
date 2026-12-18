@@ -7,6 +7,7 @@ import { EmbeddingMapView } from './EmbeddingMapView';
 import { ErrorNotice } from './ui/ErrorNotice';
 import { PageIcon, TagIcon, UserIcon, UsersIcon } from './ui/icons';
 import type { ReactNode } from 'react';
+import { useLanguage, messages as languageMessages } from '../lib/language';
 
 interface KnowledgePageProps {
   // The part of the path after /knowledge, e.g. "group/zeitler". App keeps it in
@@ -35,6 +36,8 @@ function viewFromRoute(route: string | undefined): View {
 }
 
 export function KnowledgePage({ initialRoute, tagCatalog, onChatWithTag }: KnowledgePageProps) {
+  const { language } = useLanguage();
+  const copy = languageMessages[language];
   // The catalog reaches this page two ways: as a prop once App's /api/tags
   // call lands, or from this page's own fetch when that has not happened
   // yet. Deriving it from both rather than copying the prop into state is
@@ -94,14 +97,14 @@ export function KnowledgePage({ initialRoute, tagCatalog, onChatWithTag }: Knowl
     return loadError ? (
       <div className="flex-1 flex items-center justify-center p-6">
         <ErrorNotice
-          message="Could not load the knowledge base."
+          message={language === 'ar' ? 'تعذّر تحميل قاعدة المعرفة.' : 'Could not load the knowledge base.'}
           onRetry={() => setLoadError(null)}
           className="w-full max-w-md"
         />
       </div>
     ) : (
       <div className="flex-1 flex items-center justify-center text-text-secondary text-sm">
-        Loading knowledge base...
+        {language === 'ar' ? 'جارٍ تحميل قاعدة المعرفة...' : 'Loading knowledge base...'}
       </div>
     );
   }
@@ -114,10 +117,10 @@ export function KnowledgePage({ initialRoute, tagCatalog, onChatWithTag }: Knowl
   const mapPaperCount = typeof mapData?.paper_count === 'number' ? mapData.paper_count : null;
   const totalPapers = mapPaperCount ?? topicPaperSum;
   const papersStat: PapersStat = mapPaperCount !== null
-    ? { value: mapPaperCount.toLocaleString(), label: 'Papers' }
+    ? { value: mapPaperCount.toLocaleString(), label: copy.papers }
     : mapLoading
-      ? { value: '–', label: 'Papers' }
-      : { value: topicPaperSum.toLocaleString(), label: 'Papers (approx.)' };
+      ? { value: '–', label: copy.papers }
+      : { value: topicPaperSum.toLocaleString(), label: copy.approximatePapers };
   const catalogEmpty = !mapLoading && totalPapers === 0
     && ![...catalog.groups, ...catalog.contributors, ...catalog.topics].some(item => item.paper_count > 0);
 
@@ -131,14 +134,14 @@ export function KnowledgePage({ initialRoute, tagCatalog, onChatWithTag }: Knowl
               onClick={() => goToRoute(null)}
               className="mb-3 text-text-secondary hover:text-text-primary text-sm cursor-pointer"
             >
-              &larr; Back
+              &larr; {copy.back}
             </button>
           )}
           <h2 className="text-[28px] md:text-[34px] leading-tight font-semibold tracking-[-0.03em] text-text-primary">
-            {view.type === 'overview' ? 'Knowledge Base' : getBrowseTitle(view.kind, view.slug, catalog)}
+            {view.type === 'overview' ? copy.knowledgeBase : getBrowseTitle(view.kind, view.slug, catalog)}
           </h2>
           {view.type === 'overview' && (
-            <p className="mt-2 text-[15px] text-text-secondary">The papers Munin searches, by topic, research group and contributor.</p>
+            <p className="mt-2 text-[15px] text-text-secondary">{copy.knowledgeDescription}</p>
           )}
         </div>
       </div>
@@ -151,8 +154,8 @@ export function KnowledgePage({ initialRoute, tagCatalog, onChatWithTag }: Knowl
       >
         {catalogEmpty && view.type === 'overview' ? (
           <div className="px-6 py-16 text-center text-sm text-text-secondary">
-            <p>No papers yet.</p>
-            <a href={UPLOAD_URL} className="inline-block mt-2 text-accent hover:underline">Upload papers</a>
+            <p>{copy.noPapersYet}</p>
+            <a href={UPLOAD_URL} className="inline-block mt-2 text-accent hover:underline">{copy.uploadPapers}</a>
           </div>
         ) : overviewVisited && (
           <div hidden={view.type !== 'overview'}>
@@ -215,6 +218,8 @@ function OverviewView({ catalog, papersStat, mapData, mapLoading, mapError, onRe
   onBrowse: (kind: string, slug: string) => void;
   onChatWithTag: (tags: TagChip[]) => void;
 }) {
+  const { language } = useLanguage();
+  const copy = languageMessages[language];
   return (
     <div className="px-6 py-6 max-w-4xl mx-auto">
       {/* Stats bar */}
@@ -222,9 +227,9 @@ function OverviewView({ catalog, papersStat, mapData, mapLoading, mapError, onRe
       {(() => {
         const cards = [
           { key: 'papers', icon: <PageIcon size={16} />, label: papersStat.label, value: papersStat.value, n: 1 },
-          { key: 'topics', icon: <TagIcon size={16} />, label: 'Topics', value: String(catalog.topics.length), n: catalog.topics.length },
-          { key: 'groups', icon: <UsersIcon size={16} />, label: 'Research Groups', value: String(catalog.groups.length), n: catalog.groups.length },
-          { key: 'contributors', icon: <UserIcon size={16} />, label: 'Contributors', value: String(catalog.contributor_count ?? catalog.contributors.length), n: catalog.contributor_count ?? catalog.contributors.length },
+          { key: 'topics', icon: <TagIcon size={16} />, label: copy.topics, value: String(catalog.topics.length), n: catalog.topics.length },
+          { key: 'groups', icon: <UsersIcon size={16} />, label: copy.researchGroups, value: String(catalog.groups.length), n: catalog.groups.length },
+          { key: 'contributors', icon: <UserIcon size={16} />, label: copy.contributors, value: String(catalog.contributor_count ?? catalog.contributors.length), n: catalog.contributor_count ?? catalog.contributors.length },
         ].filter(c => c.n > 0);
         const cols = cards.length >= 4 ? 'md:grid-cols-4' : cards.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
         return (
@@ -278,6 +283,8 @@ function ResearchGroupsSection({ groups, onBrowse, onChatWithTag }: {
   onBrowse: (kind: string, slug: string) => void;
   onChatWithTag: (tags: TagChip[]) => void;
 }) {
+  const { language } = useLanguage();
+  const copy = languageMessages[language];
   const [showAll, setShowAll] = useState(false);
 
   const nonEmpty = useMemo(
@@ -294,7 +301,7 @@ function ResearchGroupsSection({ groups, onBrowse, onChatWithTag }: {
 
   return (
     <>
-      <h3 className="text-sm font-semibold text-text-primary mb-3">Research Groups</h3>
+      <h3 className="text-sm font-semibold text-text-primary mb-3">{copy.researchGroups}</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mb-3">
         {visible.map(g => (
           <GroupCard
@@ -311,7 +318,7 @@ function ResearchGroupsSection({ groups, onBrowse, onChatWithTag }: {
             onClick={() => setShowAll(s => !s)}
             className="text-xs text-accent hover:underline cursor-pointer"
           >
-            {showAll ? 'Show less' : `Show all ${groups.length} research groups`}
+            {showAll ? copy.showLess : `${copy.showAllResearchGroups} (${groups.length})`}
           </button>
         </div>
       )}
@@ -324,12 +331,14 @@ function GroupCard({ group, onBrowse, onChat }: {
   onBrowse: () => void;
   onChat: () => void;
 }) {
+  const { language } = useLanguage();
+  const copy = languageMessages[language];
   const empty = group.paper_count === 0;
   return (
     <div className={`bg-bg-secondary border border-border rounded-xl p-4 ${empty ? 'opacity-50' : ''}`}>
       <h4 className="text-sm font-medium text-text-primary mb-1">{group.display_name}</h4>
       <p className="text-xs text-text-secondary mb-3">
-        {empty ? 'No papers uploaded yet' : `${group.paper_count.toLocaleString()} papers`}
+        {empty ? copy.noPapersUploaded : `${group.paper_count.toLocaleString()} ${copy.papers.toLowerCase()}`}
       </p>
       {!empty && (
         <div className="flex gap-2">
@@ -337,13 +346,13 @@ function GroupCard({ group, onBrowse, onChat }: {
             onClick={onBrowse}
             className="text-xs px-3 py-1.5 bg-bg-tertiary border border-border rounded-lg text-text-secondary hover:text-text-primary hover:border-accent transition-colors cursor-pointer"
           >
-            Browse papers
+            {copy.browsePapers}
           </button>
           <button
             onClick={onChat}
             className="text-xs px-3 py-1.5 bg-accent/15 border border-accent/30 rounded-lg text-accent hover:bg-accent/25 transition-colors cursor-pointer"
           >
-            Discuss in chat
+            {copy.discussInChat}
           </button>
         </div>
       )}
@@ -354,6 +363,8 @@ function GroupCard({ group, onBrowse, onChat }: {
 // ── Topic Search ─────────────────────────────────────────────────────────────
 
 function TopicSearch({ topics, onBrowse }: { topics: TopicTag[]; onBrowse: (kind: string, slug: string) => void }) {
+  const { language } = useLanguage();
+  const copy = languageMessages[language];
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
 
@@ -370,17 +381,17 @@ function TopicSearch({ topics, onBrowse }: { topics: TopicTag[]; onBrowse: (kind
   return (
     <>
       <div className="flex items-center gap-3 mb-3">
-        <h3 className="text-sm font-semibold text-text-primary">Topics</h3>
+        <h3 className="text-sm font-semibold text-text-primary">{copy.topics}</h3>
         <input
           type="text"
-          aria-label="Search topics"
+          aria-label={copy.searchTopics}
           value={query}
           onChange={e => setQuery(e.target.value)}
-          placeholder="Search topics..."
+          placeholder={copy.searchTopicsPlaceholder}
           className="flex-1 max-w-64 text-xs px-3 py-1.5 bg-bg-secondary border border-border rounded-lg text-text-primary placeholder:text-text-secondary outline-none focus:border-text-secondary transition-colors"
         />
         <span className="text-[10px] text-text-secondary">
-          {query.trim() ? `${filtered.length} results` : `${topics.length} total`}
+          {query.trim() ? `${filtered.length} ${copy.results}` : `${topics.length} ${copy.total}`}
         </span>
       </div>
       <div className="flex flex-col gap-1">
@@ -399,7 +410,7 @@ function TopicSearch({ topics, onBrowse }: { topics: TopicTag[]; onBrowse: (kind
             onClick={() => setShowAll(true)}
             className="text-xs text-accent hover:underline px-3 py-2 text-left cursor-pointer"
           >
-            Show all {topics.length} topics
+            {copy.showAllTopics} ({topics.length})
           </button>
         )}
         {!query.trim() && showAll && (
@@ -411,7 +422,7 @@ function TopicSearch({ topics, onBrowse }: { topics: TopicTag[]; onBrowse: (kind
           </button>
         )}
         {query.trim() && filtered.length === 0 && (
-          <p className="text-xs text-text-secondary px-3 py-2">No topics matching "{query}"</p>
+          <p className="text-xs text-text-secondary px-3 py-2">{copy.noTopicsMatching} "{query}"</p>
         )}
       </div>
     </>
@@ -426,6 +437,8 @@ function BrowseView({ kind, slug, catalog: _catalog, onChatWithTag }: {
   catalog: TagCatalog;
   onChatWithTag: (tags: TagChip[]) => void;
 }) {
+  const { language } = useLanguage();
+  const copy = languageMessages[language];
   const [papers, setPapers] = useState<TagPaper[]>([]);
   // Null until a response arrives: before that the count is not known to be 0.
   const [total, setTotal] = useState<number | null>(null);
@@ -473,14 +486,14 @@ function BrowseView({ kind, slug, catalog: _catalog, onChatWithTag }: {
         <span className="text-xs text-text-secondary">{total.toLocaleString()} papers</span>
         <div className="flex-1" />
         <select
-          aria-label="Sort papers"
+          aria-label={copy.sortPapers}
           value={sort}
           onChange={e => setSort(e.target.value)}
           className="text-xs px-2 py-1 bg-bg-secondary border border-border rounded-lg text-text-primary outline-none cursor-pointer"
         >
-          <option value="year_desc">Newest first</option>
-          <option value="year_asc">Oldest first</option>
-          <option value="upload_desc">Recently added</option>
+          <option value="year_desc">{copy.newestFirst}</option>
+          <option value="year_asc">{copy.oldestFirst}</option>
+          <option value="upload_desc">{copy.recentlyAdded}</option>
         </select>
         <button
           onClick={() => onChatWithTag([{ kind: kind as TagChip['kind'], value: slug }])}
@@ -492,7 +505,7 @@ function BrowseView({ kind, slug, catalog: _catalog, onChatWithTag }: {
 
       {isEmpty && (
         <div className="text-center py-12 text-sm text-text-secondary">
-          <p>No papers here yet.</p>
+          <p>{copy.noPapersHereYet}</p>
           <a href={UPLOAD_URL} className="inline-block mt-2 text-accent hover:underline">Upload papers</a>
         </div>
       )}
@@ -507,7 +520,7 @@ function BrowseView({ kind, slug, catalog: _catalog, onChatWithTag }: {
       {/* Load more */}
       {failed && (
         <ErrorNotice
-          message="Could not load the papers."
+          message={copy.couldNotLoadPapers}
           onRetry={papers.length > 0 ? loadMore : () => loadPapers(0, sort)}
           className="mt-3"
         />
@@ -520,13 +533,13 @@ function BrowseView({ kind, slug, catalog: _catalog, onChatWithTag }: {
             disabled={loading}
             className="text-xs px-4 py-2 bg-bg-secondary border border-border rounded-lg text-text-secondary hover:text-text-primary transition-colors cursor-pointer disabled:opacity-50"
           >
-            {loading ? 'Loading...' : `Load more (${papers.length} of ${total})`}
+            {loading ? copy.loading : `${copy.loadMore} (${papers.length} / ${total})`}
           </button>
         </div>
       )}
 
       {loading && papers.length === 0 && (
-        <div className="text-center py-12 text-text-secondary text-sm">Loading papers...</div>
+        <div className="text-center py-12 text-text-secondary text-sm">{copy.loadingPapers}</div>
       )}
     </div>
   );
@@ -539,6 +552,8 @@ function doiLink(doi: string | null | undefined): string | null {
 }
 
 function PaperRow({ paper }: { paper: TagPaper }) {
+  const { language } = useLanguage();
+  const copy = languageMessages[language];
   const doiUrl = doiLink(paper.doi);
   return (
     <div className="bg-bg-secondary border border-border rounded-xl px-4 py-3">
@@ -574,7 +589,7 @@ function PaperRow({ paper }: { paper: TagPaper }) {
             href={paper.download_url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Download PDF: ${paper.title}`}
+            aria-label={`${copy.downloadPdf}: ${paper.title}`}
             className="flex-shrink-0 whitespace-nowrap text-xs px-2.5 py-1.5 bg-bg-tertiary border border-border rounded-lg text-text-secondary hover:text-text-primary hover:border-accent transition-colors"
           >
             Download PDF
