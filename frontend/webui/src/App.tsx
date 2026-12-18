@@ -1276,6 +1276,10 @@ export default function App() {
             ) : isEmpty ? (
               /* Sits a little above the middle, where the eye puts the centre. */
               <div className="flex-1 flex flex-col items-center justify-center gap-4 px-4 pb-[12dvh]">
+                <div className="text-center px-4 mb-1">
+                  <div className="text-xl md:text-2xl font-semibold tracking-tight text-text-primary">منصة Munin الأكاديمية</div>
+                  <div className="mt-1 text-sm md:text-base text-text-secondary">إعداد وبناء الدكتور عبد الفتاح</div>
+                </div>
                 <div className="flex items-center gap-3 px-4">
                   <FeatherVortex size="idle" />
                   <h1 className="text-[1.75rem] md:text-3xl font-semibold tracking-tight text-text-primary text-center">
