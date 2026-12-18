@@ -166,7 +166,7 @@ describe('KnowledgePage', () => {
       }));
       renderBrowse();
 
-      await userEvent.click(await screen.findByRole('button', { name: 'Load more (50 of 60)' }));
+      await userEvent.click(await screen.findByRole('button', { name: 'Load more (50 / 60)' }));
       await screen.findByRole('alert');
       expect(screen.getByText('Paper 49')).toBeInTheDocument();
 
@@ -299,7 +299,7 @@ describe('KnowledgePage', () => {
   it('says Show less once every research group is shown', async () => {
     const user = userEvent.setup();
     render(<KnowledgePage tagCatalog={{ ...CATALOG, groups: [...CATALOG.groups, { slug: 'empty', display_name: 'Empty Lab', paper_count: 0 }] }} onChatWithTag={vi.fn()} />);
-    await user.click(await screen.findByRole('button', { name: 'Show all 2 research groups' }));
+    await user.click(await screen.findByRole('button', { name: 'Show all research groups (2)' }));
     expect(screen.getByRole('button', { name: 'Show less' })).toBeInTheDocument();
   });
 
