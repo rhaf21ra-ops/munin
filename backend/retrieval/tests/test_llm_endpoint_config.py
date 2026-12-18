@@ -112,6 +112,26 @@ def test_defaults_when_nothing_is_set():
     assert resolve_llm_endpoint({}) == (DEFAULT_LLM_BASE_URL, DEFAULT_LLM_MODEL_NAME)
 
 
+def test_default_chat_completions_path_is_vllm_compatible():
+    from database import resolve_llm_chat_completions_path
+    assert resolve_llm_chat_completions_path({}) == "/v1/chat/completions"
+
+
+def test_gemini_openai_compatibility_path_can_be_selected():
+    from database import resolve_llm_chat_completions_path
+    assert resolve_llm_chat_completions_path({
+        "LLM_CHAT_COMPLETIONS_PATH": "/chat/completions"
+    }) == "/chat/completions"
+
+
+def test_chat_completions_path_rejects_urls_and_relative_paths():
+    from database import resolve_llm_chat_completions_path
+    import pytest
+    for value in ("chat/completions", "https://example.com/chat/completions", "//evil"):
+        with pytest.raises(ValueError):
+            resolve_llm_chat_completions_path({"LLM_CHAT_COMPLETIONS_PATH": value})
+
+
 def test_legacy_vllm_vars_still_work():
     """cluster.env and every vLLM launch script export these. Breaking them
     would be a silent misconfiguration on the next deploy, not a loud one."""
