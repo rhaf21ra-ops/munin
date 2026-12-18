@@ -778,7 +778,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
             <div className="px-4 py-2 border-b border-border flex items-center gap-2">
               <SearchIcon className="text-text-secondary flex-shrink-0" />
               <span className="text-xs text-text-secondary">
-                {tagQuery ? <>Searching: <span className="text-text-primary font-medium">{tagQuery}</span></> : copy.searchKnowledge}
+                {tagQuery ? <>{copy.searching}  <span className="text-text-primary font-medium">{tagQuery}</span></> : copy.searchKnowledge}
               </span>
               <span className="ml-auto text-[10px] text-text-secondary">{plural(tagResult.total, 'result')}</span>
             </div>
@@ -1005,7 +1005,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                     <circle cx="8.5" cy="8.5" r="1.5" />
                     <polyline points="21 15 16 10 5 21" />
                   </svg>
-                  Upload image
+                  {copy.uploadImage}
                 </button>
                 <button
                   role="menuitem"
@@ -1041,8 +1041,8 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                     <span className="block">{copy.deepResearch}</span>
                     <span className="block text-[11px] text-text-secondary">
                       {isEphemeral ? 'Not available in temporary chats'
-                        : drActive ? 'A research report is already running'
-                        : 'Slower, multi-source report that runs in the background'}
+                        : drActive ? copy.researchRunning
+                        : copy.researchBackground}
                     </span>
                   </span>
                   {/* on/off pill */}
