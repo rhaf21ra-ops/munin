@@ -70,3 +70,16 @@ Organize content and tools around these domains:
 
 ## Bolt implementation instruction
 Implement this specialist Hakim AI product identity and responsive desktop/mobile layouts in Phase 1. Rename visible branding to Hakim AI and replace medical imagery/content with computing, networking, and IT learning content. First inspect existing components, routes, data models, and research API contracts. Preserve all existing working routes and backend functionality. Do not reduce the product to a generic chatbot. Do not claim features are complete until end-to-end tests pass. Report exact files changed, migrations, secrets required, tests run, and remaining dependencies.
+
+
+## Confirmed AI engine decision
+
+The user selected option 1: Hakim AI is a specialized AI assistant product powered by Google Gemini, not a newly trained foundation model with its own weights.
+
+- Gemini is the primary inference/model engine, called only from trusted server-side functions.
+- Hakim AI owns the product identity, system instructions, conversation experience, user memory/context, tool orchestration, research workflows, and student workspace.
+- Munin remains the research/retrieval and tool foundation where compatible; do not describe Gemini as replacing Munin's research engine.
+- Do not attempt to train or host foundation-model weights as part of this Bolt migration.
+- Implement and test a real end-to-end Gemini chat request before declaring the assistant operational.
+- Use a configurable Gemini model identifier stored as server-side configuration; do not hard-code model assumptions throughout the application.
+- The assistant must clearly distinguish model-generated explanations from retrieved sources and cite retrieved research sources when available.
